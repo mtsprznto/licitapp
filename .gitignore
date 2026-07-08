@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.next/
+.turbo/
+out/
+build/
+.env
+.env.local
+.env.*.local
+postgres.env
+*.log
+coverage/
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Claude agent memory (internal, not for public repo)
+.claude/
+
+# VS Code settings with potential secrets
+.vscode/settings.json

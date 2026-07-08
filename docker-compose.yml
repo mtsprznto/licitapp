@@ -1,0 +1,41 @@
+version: "3.9"
+
+# Credenciales de Postgres se leen de postgres.env (gitignored).
+# Copiar postgres.env.example -> postgres.env antes de `docker-compose up`.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: licitapp_postgres
+    restart: unless-stopped
+    env_file:
+      - postgres.env
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U licitapp_user -d licitapp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: licitapp_redis
+    restart: unless-stopped
+    command: >
+      redis-server
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --save ""
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

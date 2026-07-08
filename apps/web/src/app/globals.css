@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius: 12px;
+
+  /* Variables de fuente para uso en CSS directo */
+  --font-heading: var(--font-montserrat), system-ui, sans-serif;
+  --font-body:    var(--font-roboto), system-ui, sans-serif;
+  --font-ui:      var(--font-dm-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+/* Base: DM Sans para UI general */
+body {
+  font-family: var(--font-ui);
+  background: #F1EFE8;
+  color: #1a1a1a;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Headings: Montserrat — jerarquía y peso visual */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Párrafos y texto largo: Roboto — legibilidad en bloques */
+p, li, td, th, blockquote {
+  font-family: var(--font-body);
+}
+
+/* Inputs y labels: DM Sans — consistencia con UI */
+input, textarea, select, button, label {
+  font-family: var(--font-ui);
+}
