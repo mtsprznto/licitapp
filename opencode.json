@@ -1,0 +1,83 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "orchestrator",
+  "formatter": true,
+  "lsp": true,
+  "instructions": ["AGENTS.md"],
+  "permission": {
+    "skill": {
+      "*": "allow"
+    },
+    "task": {
+      "explore": "allow",
+      "scout": "allow",
+      "general": "allow"
+    }
+  },
+  "mcp": {
+    "codebase-memory-mcp": {
+      "type": "local",
+      "enabled": true,
+      "command": "/mnt/d/LLLIT/Code-W11/licitapp/.opencode/bin/codebase-memory-mcp",
+      "args": ["--log-level=error"]
+    }
+  },
+  "command": {
+    "index": {
+      "template": "Index the entire Licitapp codebase into the knowledge graph using codebase-memory-mcp:\n\n1. Run `codebase-memory-mcp index_repository '{\"repo_path\": \"$PWD\"}'` via the CLI\n2. Then run `codebase-memory-mcp config set auto_index true` to enable auto-indexing on future sessions\n3. Verify with `codebase-memory-mcp list_projects`\n4. The MCP server will now serve structured queries about the codebase",
+      "description": "Index the codebase into the knowledge graph (codebase-memory-mcp)"
+    },
+    "arch": {
+      "template": "Get a complete architecture overview of Licitapp using the codebase-memory-mcp knowledge graph:\n\n1. If not already indexed, run the `/index` command first\n2. Use the `get_architecture` MCP tool to get: languages, packages, entry points, routes, hotspots, boundaries, layers, clusters\n3. Present a concise summary of findings",
+      "description": "Get architecture overview from knowledge graph"
+    },
+    "trace": {
+      "template": "Trace a function call path using codebase-memory-mcp:\n\n1. Use `search_graph` to find the exact function/method name\n2. Use `trace_path` with the qualified name to trace call chains\n3. Show the full call graph with file locations",
+      "description": "Trace function call path (MCP knowledge graph)"
+    },
+    "dev": {
+      "template": "Start the full development environment:\n1. Ensure Docker containers (postgres + redis) are running via `docker-compose up -d`\n2. Run `pnpm dev` to start all apps (api + web) via Turborepo\n3. The API will be at http://localhost:8000/v1 and frontend at http://localhost:3000",
+      "description": "Start full dev environment (Docker + API + Frontend)"
+    },
+    "dev:api": {
+      "template": "Start only the NestJS API backend with `pnpm --filter api dev`\nThe API will be at http://localhost:8000/v1 with Swagger at http://localhost:8000/docs",
+      "description": "Start only the API backend"
+    },
+    "dev:web": {
+      "template": "Start only the Next.js frontend with `pnpm --filter web dev`\nThe frontend will be at http://localhost:3000",
+      "description": "Start only the web frontend"
+    },
+    "build": {
+      "template": "Build all apps and packages with `pnpm build` (runs `turbo build`).\nOutputs: apps/web/.next/, apps/api/dist/, packages/*/dist/",
+      "description": "Build all apps and packages"
+    },
+    "lint": {
+      "template": "Run linting across all projects with `pnpm lint` (runs `turbo lint`).\nFix any reported issues before committing.",
+      "description": "Run linter across all projects"
+    },
+    "typecheck": {
+      "template": "Run TypeScript type checking across all projects with `pnpm typecheck` (runs `turbo typecheck`).\nFix any type errors before committing.",
+      "description": "Run TypeScript type checking across all projects"
+    },
+    "test": {
+      "template": "Run tests across all projects with `pnpm test` (runs `turbo test`).\nIf tests fail, analyze the errors and suggest fixes.",
+      "description": "Run all tests"
+    },
+    "db:up": {
+      "template": "Start PostgreSQL 16 (pgvector) and Redis 7 via Docker Compose in detached mode:\n`docker-compose up -d`\nWait for both services to be healthy before proceeding.",
+      "description": "Start Docker database services"
+    },
+    "db:down": {
+      "template": "Stop and remove Docker containers: `docker-compose down`",
+      "description": "Stop Docker database services"
+    },
+    "db:seed": {
+      "template": "Run the database seeder for users:\n`node -r tsconfig-paths/register -r ts-node/register src/database/seeds/seed-users.ts`\nfrom the apps/api directory.\nScraper module auto-seeds 20 licitaciones on boot (dev mode).",
+      "description": "Seed database with initial data"
+    },
+    "clean": {
+      "template": "Clean all build artifacts:\n`pnpm --filter '*' exec -- rm -rf dist .next node_modules`\nThen reinstall: `pnpm install`\nThen build: `pnpm build`",
+      "description": "Clean all build artifacts and reinstall"
+    }
+  }
+}
